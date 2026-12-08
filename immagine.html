@@ -37,5 +37,23 @@
 <body>
   <img src="youlean-loudness-meter.png" alt="Youlean Loudness Meter 2">
   <a class="back" href="index.html">&larr; Torna alla pagina principale</a>
+    <script type="module">
+    import { supabase } from './js/auth.js';
+
+    async function controllaAccesso() {
+      const { data, error } = await supabase.auth.getSession();
+
+      if (error || !data.session) {
+        window.location.replace('login.html');
+      }
+    }
+
+    await controllaAccesso();
+
+    document.getElementById('logout').addEventListener('click', async () => {
+      await supabase.auth.signOut();
+      window.location.replace('login.html');
+    });
+  </script>
 </body>
 </html>
