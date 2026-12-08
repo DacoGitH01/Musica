@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pagina Principale</title>
+
   <style>
     body {
       font-family: system-ui, -apple-system, sans-serif;
@@ -15,6 +17,7 @@
       background-color: #f4f4f9;
       color: #333;
     }
+
     .card {
       background: #fff;
       padding: 2rem 2.5rem;
@@ -22,26 +25,56 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.08);
       text-align: center;
     }
-    a.btn {
+
+    a.btn, button.btn {
       display: inline-block;
       margin-top: 1rem;
       padding: 0.75rem 1.5rem;
       background-color: #2563eb;
       color: #fff;
       text-decoration: none;
+      border: 0;
       border-radius: 8px;
       font-weight: 600;
+      cursor: pointer;
+      font-size: 15px;
     }
-    a.btn:hover {
+
+    a.btn:hover, button.btn:hover {
       background-color: #1d4ed8;
     }
   </style>
 </head>
+
 <body>
   <div class="card">
     <h1>Visualizza Immagine</h1>
     <p>Clicca sul link qui sotto per aprire la pagina con l'immagine.</p>
+
     <a class="btn" href="immagine.html">Apri l'immagine</a>
+
+    <br>
+
+    <button class="btn" id="logout">Esci</button>
   </div>
+
+  <script type="module">
+    import { supabase } from './js/auth.js';
+
+    async function controllaAccesso() {
+      const { data, error } = await supabase.auth.getSession();
+
+      if (error || !data.session) {
+        window.location.replace('login.html');
+      }
+    }
+
+    await controllaAccesso();
+
+    document.getElementById('logout').addEventListener('click', async () => {
+      await supabase.auth.signOut();
+      window.location.replace('login.html');
+    });
+  </script>
 </body>
 </html>
